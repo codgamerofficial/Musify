@@ -141,7 +141,7 @@ export default function HomeScreen() {
 }
 
 const SectionHeader = ({ title }) => {
-  const fade = new Animated.Value(0);
+  const fade = React.useRef(new Animated.Value(0)).current;
   React.useEffect(() => {
     Animated.timing(fade, { toValue: 1, duration: 500, useNativeDriver: true }).start();
   }, [fade]);
